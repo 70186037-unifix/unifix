@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniFix | Campus Issue Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="logo">Uni<span>Fix</span></div>
+            <p class="tagline">Campus Care System</p>
+
+            <nav>
+                <a href="#" class="active" onclick="showPage('dashboard', this)">Dashboard</a>
+                <a href="#" onclick="showPage('report', this)">Report an Issue</a>
+                <a href="#" onclick="showPage('complaints', this)">My Complaints</a>
+                <a href="#" onclick="showPage('admin', this)">Admin Panel</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>University Campus</p>
+                <small>Issue Management System</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Welcome to UniFix 👋</h2>
+                    <p>Making your campus a better place.</p>
+                </div>
+                <div class="user">Student</div>
+            </header>
+
+            <section id="dashboard" class="page">
+                <h1>Dashboard</h1>
+                <p class="subtitle">Your campus issue overview</p>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>Total Complaints</span>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Pending</span>
+                        <h2 id="pendingCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>In Progress</span>
+                        <h2 id="progressCount">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Resolved</span>
+                        <h2 id="resolvedCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="welcome-card">
+                    <h2>Report campus problems easily!</h2>
+                    <p>Help us improve your university by reporting maintenance and facility issues.</p>
+                    <button onclick="showPage('report')">Report an Issue →</button>
+                </div>
+            </section>
+
+            <section id="report" class="page hidden">
+                <h1>Report an Issue</h1>
+                <p class="subtitle">Tell us about the problem on campus.</p>
+
+                <form id="complaintForm">
+                    <label>Complaint Title</label>
+                    <input type="text" id="title" placeholder="e.g. Classroom projector not working" required>
+
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Electricity</option>
+                        <option>Internet / Wi-Fi</option>
+                        <option>Classroom Equipment</option>
+                        <option>Washroom</option>
+                        <option>Furniture</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label>Location</label>
+                    <input type="text" id="location" placeholder="e.g. Block A, Room 102" required>
+
+                    <label>Priority</label>
+                    <select id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Describe the problem..." required></textarea>
+
+                    <button type="submit">Submit Complaint</button>
+                </form>
+            </section>
+
+            <section id="complaints" class="page hidden">
+                <h1>My Complaints</h1>
+                <p class="subtitle">Track the status of your reported issues.</p>
+                <div id="complaintList"></div>
+            </section>
+
+            <section id="admin" class="page hidden">
+                <h1>Admin Panel</h1>
+                <p class="subtitle">Manage campus complaints.</p>
+                <div id="adminList"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
